@@ -352,3 +352,25 @@ footer b {
     height: 65px;
   }
 }
+
+/* Keep cancellation and event age visible without horizontal scrolling. */
+@media (max-width: 680px) {
+  .table { max-height: 430px }
+  table, tbody { display: block }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 0;
+    border-top: 1px solid #e8eee8;
+  }
+  td { padding: 0; border: 0; white-space: normal }
+  td:nth-child(2) { text-align: right; font-weight: 650 }
+  td:nth-child(4) { font-size: 12px; text-align: right; color: #526e64 }
+  td:nth-child(4)::before { content: 'Age · ' }
+  td:last-child { grid-column: 1 / -1 }
+  td:last-child:empty { display: none }
+  td button { min-height: 36px; width: 100% }
+}

@@ -29,5 +29,6 @@ with sync_playwright() as runtime:
         page.set_viewport_size({"width": width, "height": 1050})
         assert page.locator("body").bounding_box()["width"] <= width
         assert page.evaluate("document.documentElement.scrollWidth") <= width
+        assert page.locator(".table").evaluate("(el) => el.scrollWidth <= el.clientWidth")
         page.screenshot(path=name + ".png", full_page=True)
     browser.close()
