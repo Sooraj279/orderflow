@@ -1,0 +1,27 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate configuration and build with Java and UI tests
+        run: |
+          docker compose --profile metrics config -q
+          docker compose up --build -d
+      - name: Wait for both APIs
+        run: |
+          for path in commands/stats view; do
+            curl -fsS --retry 30 --retry-delay 2 --retry-all-errors "http://127.0.0.1:8080/api/$path"
+          done
+      - name: Exercise commands, replay and outages
+        run: |
+          python3 scripts/check.py
+          python3 scripts/outage.py
+      - if: failure()
+        run: docker compose logs --tail=100
+      - if: always()
+        run: docker compose down -v

@@ -1,0 +1,128 @@
+{
+  "title": "OrderFlow • Event delivery",
+  "uid": "orderflow",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": {
+    "from": "now-10m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Reachable services",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "flow",
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "up{job=\"orderflow\"}",
+          "refId": "A",
+          "legendFormat": "{{instance}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 2,
+      "title": "Redis appends since startup",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "flow",
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "orderflow_published_total",
+          "refId": "A",
+          "legendFormat": "{{instance}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 3,
+      "title": "Max event age at projection (rolling)",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "flow",
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "orderflow_projection_age_seconds_max",
+          "refId": "A",
+          "legendFormat": "{{instance}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 4,
+      "title": "Duplicates skipped since startup",
+      "type": "timeseries",
+      "datasource": {
+        "uid": "flow",
+        "type": "prometheus"
+      },
+      "targets": [
+        {
+          "expr": "orderflow_duplicates_total",
+          "refId": "A",
+          "legendFormat": "{{instance}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "min": 0
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      }
+    }
+  ]
+}

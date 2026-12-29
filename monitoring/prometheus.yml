@@ -1,0 +1,7 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: orderflow
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["command:8080", "query:8080"]
