@@ -18,6 +18,7 @@ import static org.springframework.http.HttpStatus.*;
 class Lab {
     private final JdbcTemplate db;
     private final JedisPooled redis;
+    private final EventCodec codec;
 
     Lab(JdbcTemplate db, JedisPooled redis, EventCodec codec) {
         this.codec = codec;
@@ -58,6 +59,4 @@ class Lab {
         db.update("DELETE FROM received");
         db.update("UPDATE checkpoint SET position='0-0', duplicates=0, paused=true");
     }
-
-    private final EventCodec codec;
 }

@@ -7,3 +7,6 @@ dist/
 .vscode/
 *.iml
 .DS_Store
+__pycache__/
+desktop.png
+mobile.png

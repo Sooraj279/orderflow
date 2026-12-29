@@ -11,17 +11,31 @@ jobs:
       - name: Validate configuration and build with Java and UI tests
         run: |
           docker compose --profile metrics config -q
-          docker compose up --build -d
+          docker compose --profile metrics up --build -d
       - name: Wait for both APIs
         run: |
           for path in commands/stats view; do
             curl -fsS --retry 30 --retry-delay 2 --retry-all-errors "http://127.0.0.1:8080/api/$path"
           done
+      - name: Exercise the dashboard on Chrome
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ui"
+          "$RUNNER_TEMP/ui/bin/pip" install playwright==1.56.0
+          "$RUNNER_TEMP/ui/bin/python" scripts/browser_test.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dashboard
+          path: |
+            desktop.png
+            mobile.png
+          retention-days: 7
+      - name: Verify monitoring
+        run: python3 scripts/metrics.py
       - name: Exercise commands, replay and outages
         run: |
           python3 scripts/check.py
           python3 scripts/outage.py
       - if: failure()
-        run: docker compose logs --tail=100
+        run: docker compose --profile metrics logs --tail=100
       - if: always()
-        run: docker compose down -v
+        run: docker compose --profile metrics down -v
